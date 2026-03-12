@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <rect width="192" height="192" fill="#0f0f0f"/>
+  <circle cx="96" cy="96" r="64" fill="none" stroke="#c8b89a" stroke-width="3" opacity="0.4"/>
+  <circle cx="96" cy="96" r="44" fill="none" stroke="#c8b89a" stroke-width="1.5" opacity="0.25"/>
+  <!-- clock hand - short (hour) -->
+  <line x1="96" y1="96" x2="96" y2="62" stroke="#c8b89a" stroke-width="3" stroke-linecap="round"/>
+  <!-- clock hand - long (minute) -->
+  <line x1="96" y1="96" x2="122" y2="90" stroke="#c8b89a" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+  <!-- center dot -->
+  <circle cx="96" cy="96" r="4" fill="#c8b89a"/>
+  <!-- tick marks -->
+  <line x1="96" y1="34" x2="96" y2="40" stroke="#c8b89a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="96" y1="152" x2="96" y2="158" stroke="#c8b89a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="34" y1="96" x2="40" y2="96" stroke="#c8b89a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="152" y1="96" x2="158" y2="96" stroke="#c8b89a" stroke-width="2" stroke-linecap="round"/>
+</svg>
