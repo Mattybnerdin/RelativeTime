@@ -3,371 +3,282 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f0f0f" />
+  <meta name="theme-color" content="#ffffff" />
   <meta name="description" content="Understand how time feels different at different ages." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Felt Time" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
   <title>Felt Time</title>
   <style>
     :root {
-      --bg: #0f0f0f;
-      --surface: #1a1a1a;
-      --surface2: #222222;
-      --border: rgba(255,255,255,0.08);
-      --border-active: rgba(255,255,255,0.2);
-      --text: #f0ede8;
-      --text-muted: rgba(240,237,232,0.45);
-      --text-dim: rgba(240,237,232,0.25);
-      --accent: #c8b89a;
-      --accent-bg: rgba(200,184,154,0.1);
-      --accent-border: rgba(200,184,154,0.3);
-      --blue: #4a9eff;
-      --green: #5ec98a;
-      --radius: 14px;
-      --radius-sm: 8px;
+      --bg: #faf9f7;
+      --surface: #ffffff;
+      --surface2: #f4f2ef;
+      --border: #e8e4de;
+      --border-focus: #b8a898;
+      --text: #1a1714;
+      --text-muted: #7a7168;
+      --text-dim: #b0a89e;
+      --accent: #c05c2e;
+      --accent-light: #fdf1ec;
+      --accent-border: #f0c4b0;
+      --teal: #2a7a6e;
+      --teal-light: #edf6f4;
+      --teal-border: #b0d8d2;
+      --radius: 16px;
+      --radius-sm: 10px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { -webkit-tap-highlight-color: transparent; }
 
     body {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Inter', sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .grain {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.035;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-      background-size: 200px;
     }
 
     .app {
-      position: relative;
-      z-index: 1;
-      max-width: 480px;
+      max-width: 440px;
       margin: 0 auto;
-      padding: 3rem 1.5rem 4rem;
-      width: 100%;
-      flex: 1;
+      padding: 2.5rem 1.25rem 4rem;
     }
 
-    header {
-      margin-bottom: 2.5rem;
-    }
+    header { margin-bottom: 2.25rem; }
 
-    .wordmark {
-      font-family: 'DM Serif Display', serif;
-      font-size: 13px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1.25rem;
+    .logo {
       display: flex;
       align-items: center;
       gap: 8px;
+      margin-bottom: 1.5rem;
     }
 
-    .wordmark::before {
-      content: '';
-      display: inline-block;
-      width: 18px;
-      height: 1px;
+    .logo-mark {
+      width: 32px;
+      height: 32px;
       background: var(--accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-mark svg { width: 18px; height: 18px; }
+
+    .logo-name {
+      font-family: 'Lora', serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
     }
 
     h1 {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(2.2rem, 8vw, 3rem);
+      font-family: 'Lora', serif;
+      font-size: clamp(1.75rem, 7vw, 2.25rem);
       font-weight: 400;
-      line-height: 1.1;
+      line-height: 1.2;
       color: var(--text);
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.625rem;
     }
 
-    h1 em {
-      font-style: italic;
-      color: var(--accent);
-    }
+    h1 em { font-style: italic; color: var(--accent); }
 
     .tagline {
       font-size: 14px;
       color: var(--text-muted);
-      line-height: 1.6;
-      max-width: 340px;
+      line-height: 1.65;
     }
 
-    .section {
-      margin-bottom: 1.75rem;
-    }
+    .section { margin-bottom: 1.5rem; }
 
     .section-label {
       font-size: 11px;
       font-weight: 500;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--text-dim);
-      margin-bottom: 0.75rem;
+      margin-bottom: 8px;
     }
 
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.125rem 1.25rem;
+      padding: 1rem 1.125rem;
     }
 
-    .person-label {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 0.875rem;
-      font-weight: 400;
-    }
-
-    .age-row {
-      display: flex;
-      align-items: flex-end;
-      gap: 10px;
-    }
-
-    .age-field {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
+    .age-row { display: flex; align-items: flex-end; gap: 10px; }
+    .age-field { flex: 1; }
 
     .age-field label {
+      display: block;
       font-size: 11px;
+      font-weight: 500;
       color: var(--text-dim);
       letter-spacing: 0.04em;
+      margin-bottom: 5px;
     }
 
     .age-field input {
+      width: 100%;
       background: var(--surface2);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
       color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 20px;
-      font-weight: 300;
-      padding: 10px 12px;
-      width: 100%;
+      font-family: 'Lora', serif;
+      font-size: 22px;
+      font-weight: 400;
+      padding: 9px 12px;
       appearance: none;
       -webkit-appearance: none;
-      transition: border-color 0.15s;
+      transition: border-color 0.15s, background 0.15s;
     }
 
     .age-field input::placeholder { color: var(--text-dim); }
     .age-field input:focus {
       outline: none;
-      border-color: var(--border-active);
+      border-color: var(--border-focus);
+      background: var(--surface);
     }
-
-    /* hide number input spinners */
     .age-field input::-webkit-inner-spin-button,
     .age-field input::-webkit-outer-spin-button { -webkit-appearance: none; }
     .age-field input[type=number] { -moz-appearance: textfield; }
 
-    .sep {
-      color: var(--text-dim);
-      font-size: 14px;
-      padding-bottom: 14px;
-    }
+    .sep { color: var(--text-dim); font-size: 15px; padding-bottom: 13px; font-family: 'Lora', serif; }
 
-    .units-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 7px;
-    }
+    .units-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 
     .unit-btn {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
       color: var(--text-muted);
       cursor: pointer;
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 13px;
       padding: 10px 4px;
       text-align: center;
-      transition: all 0.15s;
+      transition: all 0.14s;
     }
 
-    .unit-btn:hover {
-      border-color: var(--border-active);
-      color: var(--text);
-    }
+    .unit-btn:hover { border-color: var(--border-focus); color: var(--text); background: var(--surface2); }
 
     .unit-btn.active {
-      background: var(--accent-bg);
+      background: var(--accent-light);
       border-color: var(--accent-border);
       color: var(--accent);
       font-weight: 500;
     }
 
-    /* ── Result ── */
-
     .result {
       opacity: 0;
       transform: translateY(10px);
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      transition: opacity 0.3s ease, transform 0.3s ease;
       pointer-events: none;
     }
 
-    .result.visible {
-      opacity: 1;
-      transform: none;
-      pointer-events: auto;
-    }
+    .result.visible { opacity: 1; transform: none; pointer-events: auto; }
 
     .result-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.5rem 1.25rem;
+      overflow: hidden;
     }
 
-    .result-label {
-      font-size: 12px;
-      color: var(--text-dim);
-      letter-spacing: 0.06em;
+    .result-top {
+      padding: 1.25rem 1.25rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .result-eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
+      color: var(--text-dim);
       margin-bottom: 0.5rem;
     }
 
-    .result-sentence {
-      font-size: 14px;
-      color: var(--text-muted);
-      line-height: 1.6;
-      margin-bottom: 1.5rem;
-    }
-
-    .result-sentence strong {
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    .result-big {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 1.75rem;
-    }
+    .result-big { display: flex; align-items: baseline; gap: 10px; }
 
     .result-num {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(3.5rem, 14vw, 5rem);
+      font-family: 'Lora', serif;
+      font-size: clamp(3.5rem, 15vw, 5rem);
       font-weight: 400;
-      color: var(--text);
+      color: var(--accent);
       line-height: 1;
     }
 
     .result-unit-text {
-      font-family: 'DM Serif Display', serif;
+      font-family: 'Lora', serif;
       font-size: clamp(1.4rem, 5vw, 1.75rem);
-      color: var(--accent);
       font-style: italic;
-    }
-
-    .bars { display: flex; flex-direction: column; gap: 14px; margin-bottom: 1.5rem; }
-
-    .bar-row {}
-    .bar-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--text-dim);
-      margin-bottom: 5px;
-    }
-    .bar-track {
-      height: 5px;
-      background: var(--surface2);
-      border-radius: 3px;
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      border-radius: 3px;
-      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .bar-fill.you { background: var(--blue); }
-    .bar-fill.them { background: var(--green); }
-
-    .result-divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin-bottom: 1rem;
-    }
-
-    .result-caption {
-      font-size: 13px;
       color: var(--text-muted);
-      line-height: 1.7;
     }
 
-    /* empty */
-    .hint {
-      font-size: 13px;
-      color: var(--text-dim);
-      text-align: center;
-      padding: 2rem 0 0;
-      line-height: 1.6;
-      transition: opacity 0.2s;
+    .result-bottom { padding: 1rem 1.25rem; background: var(--surface2); }
+
+    .ratio-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--teal-light);
+      border: 1px solid var(--teal-border);
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--teal);
+      margin-bottom: 10px;
     }
 
-    /* install banner */
+    .result-caption { font-size: 13.5px; color: var(--text-muted); line-height: 1.7; }
+
+    .hint { font-size: 13px; color: var(--text-dim); text-align: center; padding: 1.5rem 0 0; }
+
     .install-banner {
       display: none;
-      background: var(--surface);
-      border: 1px solid var(--accent-border);
+      background: var(--teal-light);
+      border: 1.5px solid var(--teal-border);
       border-radius: var(--radius);
-      padding: 1rem 1.25rem;
+      padding: 0.875rem 1rem;
       margin-bottom: 1.5rem;
       font-size: 13px;
-      color: var(--text-muted);
+      color: var(--teal);
       align-items: center;
       gap: 12px;
     }
     .install-banner.show { display: flex; }
     .install-banner .install-text { flex: 1; line-height: 1.5; }
     .install-btn {
-      background: var(--accent-bg);
-      border: 1px solid var(--accent-border);
-      border-radius: var(--radius-sm);
-      color: var(--accent);
+      background: var(--teal);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
       cursor: pointer;
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 12px;
+      font-weight: 500;
       padding: 7px 14px;
       white-space: nowrap;
-      transition: background 0.15s;
+      transition: opacity 0.15s;
     }
-    .install-btn:hover { background: rgba(200,184,154,0.18); }
+    .install-btn:hover { opacity: 0.85; }
 
     @media (max-width: 360px) {
-      .app { padding: 2rem 1rem 3rem; }
-      .units-grid { gap: 5px; }
+      .app { padding: 1.75rem 1rem 3rem; }
+      .units-grid { gap: 4px; }
       .unit-btn { font-size: 11px; padding: 9px 2px; }
     }
   </style>
 </head>
 <body>
-  <div class="grain"></div>
   <main class="app">
 
     <div class="install-banner" id="install-banner">
@@ -376,9 +287,19 @@
     </div>
 
     <header>
-      <div class="wordmark">Felt Time</div>
-      <h1>How long does<br /><em>time feel</em> to them?</h1>
-      <p class="tagline">We experience time as a fraction of our lives lived — the same week feels very different at 7 and at 40.</p>
+      <div class="logo">
+        <div class="logo-mark">
+          <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="9" cy="9" r="7.5" stroke="white" stroke-width="1.25"/>
+            <line x1="9" y1="9" x2="9" y2="3.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="9" y1="9" x2="13" y2="11" stroke="white" stroke-width="1.25" stroke-linecap="round"/>
+            <circle cx="9" cy="9" r="1" fill="white"/>
+          </svg>
+        </div>
+        <span class="logo-name">Felt Time</span>
+      </div>
+      <h1>How long does a<br /><em>moment feel</em> to them?</h1>
+      <p class="tagline">Time feels longer when you're young — each week is a bigger share of everything you've ever lived.</p>
     </header>
 
     <div class="section">
@@ -387,7 +308,7 @@
         <div class="age-row">
           <div class="age-field">
             <label>Years</label>
-            <input type="number" id="my-years" min="1" max="120" inputmode="numeric" placeholder="30" />
+            <input type="number" id="my-years" min="1" max="120" inputmode="numeric" placeholder="35" />
           </div>
           <div class="sep">&amp;</div>
           <div class="age-field">
@@ -404,7 +325,7 @@
         <div class="age-row">
           <div class="age-field">
             <label>Years</label>
-            <input type="number" id="their-years" min="1" max="120" inputmode="numeric" placeholder="8" />
+            <input type="number" id="their-years" min="1" max="120" inputmode="numeric" placeholder="7" />
           </div>
           <div class="sep">&amp;</div>
           <div class="age-field">
@@ -428,31 +349,17 @@
 
     <div class="result" id="result">
       <div class="result-card">
-        <div class="result-label">To you, their 1 <span id="rl-unit">week</span> feels like</div>
-        <div class="result-big">
-          <div class="result-num" id="result-num">—</div>
-          <div class="result-unit-text" id="result-unit-label"></div>
-        </div>
-
-        <div class="bars">
-          <div class="bar-row">
-            <div class="bar-meta">
-              <span id="bar-label-you">You</span>
-              <span id="bar-pct-you"></span>
-            </div>
-            <div class="bar-track"><div class="bar-fill you" id="bar-you" style="width:0%"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-meta">
-              <span id="bar-label-them">Them</span>
-              <span id="bar-pct-them"></span>
-            </div>
-            <div class="bar-track"><div class="bar-fill them" id="bar-them" style="width:0%"></div></div>
+        <div class="result-top">
+          <div class="result-eyebrow">Your 1 <span id="rl-unit">week</span> feels like</div>
+          <div class="result-big">
+            <div class="result-num" id="result-num">—</div>
+            <div class="result-unit-text" id="result-unit-label"></div>
           </div>
         </div>
-
-        <hr class="result-divider" />
-        <p class="result-caption" id="result-caption"></p>
+        <div class="result-bottom">
+          <div class="ratio-pill" id="ratio-pill"></div>
+          <p class="result-caption" id="result-caption"></p>
+        </div>
       </div>
     </div>
 
@@ -461,14 +368,10 @@
   </main>
 
   <script>
-    const HOURS_PER_YEAR = 8760;
     const UNIT_HOURS = { hour: 1, day: 24, week: 168, month: 730.5, year: 8760 };
-
-
     let selectedUnit = 'week';
     let deferredPrompt = null;
 
-    // Install prompt
     window.addEventListener('beforeinstallprompt', e => {
       e.preventDefault();
       deferredPrompt = e;
@@ -478,7 +381,7 @@
     document.getElementById('install-btn').addEventListener('click', async () => {
       if (!deferredPrompt) return;
       deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
+      await deferredPrompt.userChoice;
       deferredPrompt = null;
       document.getElementById('install-banner').classList.remove('show');
     });
@@ -487,7 +390,6 @@
       document.getElementById('install-banner').classList.remove('show');
     });
 
-    // Unit buttons
     document.querySelectorAll('.unit-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.unit-btn').forEach(b => b.classList.remove('active'));
@@ -501,70 +403,56 @@
       document.getElementById(id).addEventListener('input', calculate);
     });
 
-    function toYears(yEl, mEl) {
-      return (parseFloat(yEl.value) || 0) + (parseFloat(mEl.value) || 0) / 12;
+    function toYears(yId, mId) {
+      return (parseFloat(document.getElementById(yId).value) || 0) +
+             (parseFloat(document.getElementById(mId).value) || 0) / 12;
     }
 
     function formatDuration(hours) {
-      if (hours < 1)        return { n: +(hours * 60).toFixed(1), u: 'minute' };
-      if (hours < 24)       return { n: +(hours).toFixed(1),      u: 'hour'   };
-      if (hours < 168)      return { n: +(hours / 24).toFixed(1), u: 'day'    };
-      if (hours < 730)      return { n: +(hours / 168).toFixed(1),u: 'week'   };
-      if (hours < 8760)     return { n: +(hours / 730.5).toFixed(1), u: 'month' };
-      return                       { n: +(hours / 8760).toFixed(2), u: 'year'  };
+      if (hours < 1)    return { n: +(hours * 60).toFixed(1), u: 'minute' };
+      if (hours < 24)   return { n: +hours.toFixed(1),        u: 'hour'   };
+      if (hours < 168)  return { n: +(hours/24).toFixed(1),   u: 'day'    };
+      if (hours < 730)  return { n: +(hours/168).toFixed(1),  u: 'week'   };
+      if (hours < 8760) return { n: +(hours/730.5).toFixed(1),u: 'month'  };
+      return                   { n: +(hours/8760).toFixed(2), u: 'year'   };
     }
 
-    function pluralUnit(n, u) {
-      return n === 1 ? u : u + 's';
-    }
+    function plural(n, u) { return n === 1 ? u : u + 's'; }
 
     function calculate() {
-      const myAge    = toYears(document.getElementById('my-years'),    document.getElementById('my-months'));
-      const theirAge = toYears(document.getElementById('their-years'), document.getElementById('their-months'));
+      const myAge    = toYears('my-years', 'my-months');
+      const theirAge = toYears('their-years', 'their-months');
       const resultEl = document.getElementById('result');
       const hintEl   = document.getElementById('hint');
 
       if (!myAge || !theirAge || myAge <= 0 || theirAge <= 0) {
         resultEl.classList.remove('visible');
-        hintEl.style.opacity = '1';
+        hintEl.style.display = 'block';
         return;
       }
 
-      hintEl.style.opacity = '0';
+      hintEl.style.display = 'none';
       resultEl.classList.add('visible');
 
-      const unitHours     = UNIT_HOURS[selectedUnit];
-      const myAgeHours    = myAge    * HOURS_PER_YEAR;
-      const theirAgeHours = theirAge * HOURS_PER_YEAR;
-      // How long does YOUR 1 unit feel to THEM?
-      const feltHours     = (unitHours / myAgeHours) * theirAgeHours;
-      const fmt           = formatDuration(feltHours);
-
-      const myPct    = (unitHours / myAgeHours)    * 100;
-      const theirPct = (unitHours / theirAgeHours) * 100;
-      const maxPct   = Math.max(myPct, theirPct);
+      const unitHours = UNIT_HOURS[selectedUnit];
+      const ratio     = myAge / theirAge;
+      const feltHours = unitHours * ratio;
+      const fmt       = formatDuration(feltHours);
 
       document.getElementById('rl-unit').textContent = selectedUnit;
       document.getElementById('result-num').textContent = fmt.n;
-      document.getElementById('result-unit-label').textContent = pluralUnit(fmt.n, fmt.u);
+      document.getElementById('result-unit-label').textContent = plural(fmt.n, fmt.u);
 
-      document.getElementById('bar-you').style.width  = ((myPct    / maxPct) * 100) + '%';
-      document.getElementById('bar-them').style.width = ((theirPct / maxPct) * 100) + '%';
-
-      const myY  = Math.round(myAge);
-      const thY  = Math.round(theirAge);
-
-      document.getElementById('bar-label-you').textContent  = `You (${myY}yo) — 1 ${selectedUnit}`;
-      document.getElementById('bar-label-them').textContent = `Them (${thY}yo) — 1 ${selectedUnit}`;
-
-      document.getElementById('bar-pct-you').textContent  = myPct  < 0.01 ? '<0.01% of life' : myPct.toFixed(3)  + '% of life';
-      document.getElementById('bar-pct-them').textContent = theirPct < 0.01 ? '<0.01% of life' : theirPct.toFixed(3) + '% of life';
+      const ratioDisplay = ratio >= 1
+        ? ratio.toFixed(1) + '× longer for them'
+        : (1/ratio).toFixed(1) + '× shorter for them';
+      document.getElementById('ratio-pill').textContent = ratioDisplay;
 
       let caption;
       if (theirAge < myAge) {
-        caption = `They're younger, so each ${selectedUnit} takes up more of their total lived experience — it genuinely feels longer to them. The same ${selectedUnit} that breezes by for you stretches into ${fmt.n} ${pluralUnit(fmt.n, fmt.u)} in their sense of time.`;
+        caption = `They're younger, so time moves more slowly for them. Each ${selectedUnit} is a bigger portion of everything they've ever lived — it genuinely stretches out. Be patient with them.`;
       } else if (theirAge > myAge) {
-        caption = `They're older, so each ${selectedUnit} is a smaller fraction of their life — it passes more quickly for them. What feels like a full ${selectedUnit} to you compresses into ${fmt.n} ${pluralUnit(fmt.n, fmt.u)} from their perspective.`;
+        caption = `They're older, so time moves faster for them. Each ${selectedUnit} is a smaller slice of their longer life — it passes more quickly than it does for you.`;
       } else {
         caption = `You're the same age, so time feels the same to both of you right now.`;
       }
@@ -572,7 +460,6 @@
       document.getElementById('result-caption').textContent = caption;
     }
 
-    // Service worker
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }
